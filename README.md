@@ -185,9 +185,9 @@ Deleting a group destroys its messages permanently — not even Google Vault wil
 
 The password manager entry is the succession kit. Handing over a tenant's backup means handing over:
 
-- ☐ This runbook and the tenant's script.  
-- ☐ The tenant's password manager entry: config passphrase, OAuth client ID and secret, sign-in account, config file location, and the attached copy of the config file (confirmed current).  
-- ☐ Custody of the sign-in account itself, transferred per the organization's own process — the backup's sign-in rides on that account.  
-- ☐ If the tenant uses the Groups lane: confirmation that the incoming holder's org account is an Owner of every group, with conversation history on.
+☐ This runbook and the tenant's script.  
+☐ The tenant's password manager entry: config passphrase, OAuth client ID and secret, sign-in account, config file location, and the attached copy of the config file (confirmed current).  
+☐ Custody of the sign-in account itself, transferred per the organization's own process — the backup's sign-in rides on that account.  
+☐ If the tenant uses the Groups lane: confirmation that the incoming holder's org account is an Owner of every group, with conversation history on.
 
 The incoming holder restores the config on their computer, plugs in the backup drive, and runs one backup **while the outgoing person watches**. If they can run it from this runbook alone, the handover is complete. Update the password manager entry to name the new holder.Generic script to backup a Google Drive
