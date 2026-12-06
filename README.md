@@ -104,7 +104,7 @@ rclone --config ~/.config/rclone/tenants/<tenant>.conf lsd <tenant>-alldrives:
 
 ## The backup script
 
-One script per tenant: `~/scripts/<tenant>-backup.sh` on the backup computer, with a spare copy in the backup folder itself. Moving a script onto the computer does not preserve its executable bit (Mac) — after copying, run `chmod +x ~/scripts/<tenant>-backup.sh` (or invoke it with `bash`). This step isn't necessary for PowerShell — Windows has no executable bit — but a Windows machine may refuse to run the script until its execution policy allows local scripts: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, once. A generic example script accompanies this runbook — org-backup.sh \[link\] — the same script with the tenant-specific values left as marked placeholders. Start from it rather than from a blank page.
+One script per tenant: `~/scripts/<tenant>-backup.sh` on the backup computer, with a spare copy in the backup folder itself. Moving a script onto the computer does not preserve its executable bit (Mac) — after copying, run `chmod +x ~/scripts/<tenant>-backup.sh` (or invoke it with `bash`). This step isn't necessary for PowerShell — Windows has no executable bit — but a Windows machine may refuse to run the script until its execution policy allows local scripts: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, once. A generic example script accompanies this runbook — [org-backup.sh](org-backup.sh) — the same script with the tenant-specific values left as marked placeholders. Start from it rather than from a blank page.
 
 What the script does:
 
