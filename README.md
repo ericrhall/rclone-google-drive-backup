@@ -1,4 +1,3 @@
-# rclone-google-drive-backup
 # Google Drive Backup with rclone — Runbook (one per organization)
 
 Eric R. Hall, Hall Technology Consulting, 2026
