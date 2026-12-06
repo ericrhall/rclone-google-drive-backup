@@ -66,7 +66,7 @@ Do this once per tenant, signed in as an account in that organization that can s
    5. Accept the defaults for the advanced settings, then let it open a browser and sign in as the tenant's account.  
    6. When asked about a Shared Drive, answer **n**. The next steps handle Shared Drives.  
    7. Quit the config menu. Then finish the password manager entry: passphrase, client ID and secret, sign-in account, config file location and attach a copy of the `.conf` file itself, if your password manager supports attachments (KeePass/Strongbox, 1Password and paid Bitwarden do; Apple Passwords and Google Password Manager do not). If yours doesn't, keep the file in a folder named in the entry instead — the file is encrypted, so the passphrase in the entry is what protects it. **Re-attach a fresh copy whenever the config changes** (new remote, reconnect, aliases added); config \+ passphrase together are everything needed to run the backup from a different computer.  
-2. **List the Shared Drives.** Run:
+3. **List the Shared Drives.** Run:
 
 ```
 rclone --config ~/.config/rclone/tenants/<tenant>.conf backend drives <tenant>: -o config
@@ -74,7 +74,7 @@ rclone --config ~/.config/rclone/tenants/<tenant>.conf backend drives <tenant>: 
 
    It prints a config block for each Shared Drive (an "alias" remote) and a final "combine" block that joins them. **Treat this output as a reference for drive names and IDs only. Useful when using the script to backup individual drives. Do not paste the blocks into the config file.** The file is encrypted, and plain text appended to it makes the whole config unreadable. The next step adds the same remotes the safe way.
 
-3. **Create one alias remote per Shared Drive, plus the combine.** For each printed block, run one command like:
+4. **Create one alias remote per Shared Drive, plus the combine.** For each printed block, run one command like:
 
 ```
 rclone --config ~/.config/rclone/tenants/<tenant>.conf config create "Board" alias remote "exampleorg,team_drive=REPLACE_WITH_DRIVE_ID,root_folder_id=:"
@@ -88,7 +88,7 @@ rclone --config ~/.config/rclone/tenants/<tenant>.conf config create <tenant>-al
 
    listing every alias from the printed combine block, in the same form. Decide deliberately about test drives: leave them out of both the aliases and the combine if they should not be part of the tenant's backup picture. You will be asked for the configuration password as the commands run; that is expected.
 
-4. **Check it.**
+5. **Check it.**
 
 ```
 rclone --config ~/.config/rclone/tenants/<tenant>.conf lsd <tenant>-alldrives:
@@ -98,7 +98,7 @@ rclone --config ~/.config/rclone/tenants/<tenant>.conf lsd <tenant>-alldrives:
 
    The aliases and the combine are for looking at the tenant's drives by name. The backup script itself works from the base remote plus each drive's ID (step 4's output is where those IDs come from), so record the name-and-ID list in the tenant's drive list file.
 
-5. **Create the tenant's backup script.** Do this after the combine checks out (step 6\) and before the first scripted run — the raw combine command is a stopgap, not the finished setup, because it overwrites changed files in place with no `_versions` safety net. Start from the example script (`org-backup.sh`) and fill in the tenant's own config path, base remote name, backup folder, and drive list (smallest first, largest last), plus any per-drive exclusions the tenant has decided on. Then `chmod +x ~/scripts/<tenant>-backup.sh` (copying the file onto the Mac drops the executable bit), put a spare copy in the backup folder, and prove it with the script's own `--dry-run` before its first real run.
+6. **Create the tenant's backup script.** Do this after the combine checks out (step 6\) and before the first scripted run — the raw combine command is a stopgap, not the finished setup, because it overwrites changed files in place with no `_versions` safety net. Start from the example script (`org-backup.sh`) and fill in the tenant's own config path, base remote name, backup folder, and drive list (smallest first, largest last), plus any per-drive exclusions the tenant has decided on. Then `chmod +x ~/scripts/<tenant>-backup.sh` (copying the file onto the Mac drops the executable bit), put a spare copy in the backup folder, and prove it with the script's own `--dry-run` before its first real run.
 
 **When a new Shared Drive is created later:** repeat steps 4–7 for the new drive — create its alias, recreate the combine with the complete upstreams list including the new drive, and add the drive (name and ID) to the script's drive list. Then re-attach the updated config to the password manager entry.
 
